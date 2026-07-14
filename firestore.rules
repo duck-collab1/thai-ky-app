@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cho phép mọi phiên đã đăng nhập ẩn danh đọc/ghi dữ liệu thai kỳ.
+    // Lưu ý bảo mật: vì "đăng nhập" chỉ dựa vào tên mẹ (không có mật khẩu),
+    // bất kỳ ai biết đúng tên đã dùng đều có thể xem/sửa dữ liệu tương ứng.
+    // Phù hợp cho mục đích cá nhân/gia đình, không phù hợp nếu cần bảo mật cao hơn.
+    match /pregnancies/{docId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

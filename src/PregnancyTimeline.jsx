@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Calendar, CheckCircle2, Circle, RefreshCw, Baby, AlertTriangle, Clock, LogOut } from 'lucide-react';
 import { doc, getDoc, setDoc, deleteField } from 'firebase/firestore';
 import { db, ensureSignedIn } from './firebase';
-import { TRI_COLORS, CAUTIONS, STAGES, addDays, fmt, taskKey } from './constants';
+import { Utensils, Pill } from 'lucide-react';
+import { TRI_COLORS, CAUTIONS, STAGES, MEALS, SUPPLEMENTS_FULL, addDays, fmt, taskKey } from './constants';
 
 export default function PregnancyTimeline({ user, onSwitchUser }) {
   const [lmp, setLmp] = useState(null);
@@ -176,6 +177,41 @@ export default function PregnancyTimeline({ user, onSwitchUser }) {
               <div style={{ fontSize: 13.5, lineHeight: 1.5, color: '#3A4A3E' }}>{CAUTIONS[currentTri]}</div>
             </div>
           </div>
+        </div>
+
+        <div className="pt-card p-5 mb-5">
+          <div className="flex items-center gap-2" style={{ marginBottom: 4 }}>
+            <Utensils size={16} color={triColor.main} />
+            <div style={{ fontSize: 13, fontWeight: 700, color: triColor.main }}>Gợi ý thực đơn — {triColor.label}</div>
+          </div>
+          <div style={{ fontSize: 12.5, color: '#5C6B60', marginBottom: 10 }}>{MEALS[currentTri].focus}</div>
+          <div className="flex flex-col gap-2" style={{ marginBottom: 10 }}>
+            {MEALS[currentTri].groups.map((g, i) => (
+              <div key={i} style={{ fontSize: 13.5, lineHeight: 1.5 }}>
+                <strong style={{ color: '#3A4A3E' }}>{g.label}:</strong> <span style={{ color: '#5C6B60' }}>{g.items}</span>
+              </div>
+            ))}
+          </div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: '#3A4A3E', marginBottom: 4 }}>Món gợi ý</div>
+          <div style={{ fontSize: 13.5, color: '#5C6B60' }}>{MEALS[currentTri].sample.join(' · ')}</div>
+        </div>
+
+        <div className="pt-card p-5 mb-5">
+          <div className="flex items-center gap-2" style={{ marginBottom: 10 }}>
+            <Pill size={16} color={triColor.main} />
+            <div style={{ fontSize: 13, fontWeight: 700, color: triColor.main }}>Bổ sung đầy đủ — {triColor.label}</div>
+          </div>
+          <div className="flex flex-col gap-2">
+            {SUPPLEMENTS_FULL[currentTri].map((s, i) => (
+              <div key={i} className="flex justify-between flex-wrap gap-1" style={{ fontSize: 13.5, borderBottom: i < SUPPLEMENTS_FULL[currentTri].length - 1 ? '1px solid #EEF1EC' : 'none', paddingBottom: 6 }}>
+                <span style={{ color: '#3A4A3E', fontWeight: 600, minWidth: 90 }}>{s.name}</span>
+                <span style={{ color: '#5C6B60', flex: 1, textAlign: 'right' }}>{s.dose}</span>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontSize: 11.5, color: '#8A958B', marginTop: 10, lineHeight: 1.5 }}>
+            Liều lượng chỉ mang tính tham khảo — cần theo chỉ định thực tế của bác sĩ, đặc biệt với tiền sử thiếu máu.
+          </p>
         </div>
 
         <div className="flex flex-col gap-3">

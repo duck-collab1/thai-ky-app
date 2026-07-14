@@ -84,6 +84,63 @@ export const STAGES = [
   ]},
 ];
 
+export const MEALS = {
+  1: {
+    focus: 'Hình thành ống thần kinh, não bộ và các cơ quan',
+    groups: [
+      { label: 'Đạm', items: 'Trứng, thịt nạc, cá hồi (ít thủy ngân), đậu phụ, đậu lăng' },
+      { label: 'Rau lá xanh đậm', items: 'Rau bina, cải bó xôi, bông cải xanh — giàu folate tự nhiên' },
+      { label: 'Trái cây giàu vitamin C', items: 'Cam, ổi, dâu tây — tăng hấp thu sắt' },
+      { label: 'Ngũ cốc nguyên hạt', items: 'Yến mạch, gạo lứt' },
+    ],
+    sample: ['Cháo yến mạch trứng', 'Canh rau bina thịt bằm', 'Salad bơ trứng luộc'],
+  },
+  2: {
+    focus: 'Phát triển xương, răng và tăng tốc phát triển não bộ',
+    groups: [
+      { label: 'Canxi', items: 'Sữa, sữa chua, phô mai tiệt trùng, đậu phụ, mè, cá nhỏ ăn cả xương' },
+      { label: 'DHA/Omega-3', items: 'Cá hồi, cá thu nhỏ (ít thủy ngân), hạt óc chó, hạt chia' },
+      { label: 'Sắt', items: 'Thịt đỏ, gan (vừa phải), rau lá xanh, các loại đậu' },
+      { label: 'Chất xơ', items: 'Rau củ, ngũ cốc nguyên hạt — phòng táo bón do sắt/canxi' },
+    ],
+    sample: ['Canh xương hầm rau củ', 'Cá hồi áp chảo', 'Sữa chua trộn hạt óc chó'],
+  },
+  3: {
+    focus: 'Não bộ tăng trưởng nhanh, tích mỡ, hoàn thiện miễn dịch',
+    groups: [
+      { label: 'Đạm chất lượng cao', items: 'Thịt, cá, trứng, sữa — nhu cầu năng lượng tăng cao' },
+      { label: 'Chất béo tốt', items: 'Bơ, dầu ô liu, các loại hạt' },
+      { label: 'Vitamin K', items: 'Rau lá xanh — hỗ trợ đông máu chuẩn bị sinh' },
+      { label: 'Chất xơ', items: 'Rau củ, trái cây — giảm táo bón giai đoạn cuối' },
+    ],
+    sample: ['Súp gà rau củ', 'Cá basa hấp gừng', 'Sinh tố bơ chuối sữa chua'],
+  },
+};
+
+export const SUPPLEMENTS_FULL = {
+  1: [
+    { name: 'Acid folic', dose: '400-800 mcg/ngày', note: 'Ngăn ngừa dị tật ống thần kinh' },
+    { name: 'Sắt', dose: '27-30 mg/ngày (theo chỉ định nếu thiếu máu)', note: 'Tạo hồng cầu, vận chuyển oxy' },
+    { name: 'I-ốt', dose: '150 mcg/ngày', note: 'Phát triển tuyến giáp và não bộ thai nhi' },
+    { name: 'Vitamin D3', dose: '600 IU/ngày', note: 'Hỗ trợ hấp thu canxi' },
+    { name: 'Vitamin B12', dose: '2.6 mcg/ngày', note: 'Đặc biệt cần nếu ăn chay' },
+  ],
+  2: [
+    { name: 'Canxi', dose: '1000-1200 mg/ngày', note: 'Phát triển xương, răng thai nhi' },
+    { name: 'DHA', dose: '200-300 mg/ngày', note: 'Phát triển não bộ, thị lực' },
+    { name: 'Sắt', dose: 'Theo chỉ định bác sĩ', note: 'Nhu cầu tăng do thể tích máu tăng' },
+    { name: 'Magie', dose: '350-400 mg/ngày', note: 'Giảm chuột rút' },
+    { name: 'Vitamin D3', dose: '600 IU/ngày', note: 'Duy trì hấp thu canxi' },
+  ],
+  3: [
+    { name: 'Canxi', dose: '1000-1200 mg/ngày', note: 'Nhu cầu cao nhất giai đoạn này' },
+    { name: 'Sắt', dose: 'Theo chỉ định bác sĩ', note: 'Dự trữ máu cho cuộc sinh' },
+    { name: 'DHA', dose: '200-300 mg/ngày', note: 'Não bộ tăng trưởng nhanh nhất' },
+    { name: 'Vitamin B6', dose: '1.9 mg/ngày', note: 'Hỗ trợ chuyển hóa năng lượng' },
+    { name: 'Vitamin K', dose: 'Theo chỉ định nếu cần', note: 'Hỗ trợ đông máu, chỉ khi bác sĩ chỉ định' },
+  ],
+};
+
 export function addDays(date, days) {
   const d = new Date(date);
   d.setDate(d.getDate() + days);
